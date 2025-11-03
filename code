@@ -1,0 +1,99 @@
+#include <iostream>
+#include <string>
+using namespace std;
+struct Student{int id;string name;int age;string course;};
+class StudentManagementSystem{
+private:
+    Student students[100];
+    int count = 0;
+    int nextId = 1;
+public:
+    void addStudent(){
+        if(count >= 100){
+            cout << "Cannot add more students (limit reached).\n";
+            return;
+        }
+        Student s;
+        s.id = nextId++;
+        cout << "Enter student name: ";
+        cin.ignore();
+        getline(cin, s.name);
+        cout << "Enter student age: ";
+        cin >> s.age;
+        cin.ignore();
+        cout << "Enter student course: ";
+        getline(cin, s.course);
+        students[count++] = s;
+        cout << "Student added successfully.\n";
+    }
+    void displayStudents(){
+        if(count == 0){
+            cout << "No students found.\n";
+            return;
+        }
+        cout << "\n--- Student List ---\n";
+        cout << "ID\tName\t\tAge\tCourse\n";
+        cout << "---------------------------------------------\n";
+        for(int i = 0; i < count; i++){
+            cout << students[i].id << "\t"
+                 << students[i].name << "\t\t"
+                 << students[i].age << "\t"
+                 << students[i].course << "\n";
+        }
+    }
+    void searchStudent(){
+        int id;
+        cout << "Enter student ID to search: ";
+        cin >> id;
+        for(int i = 0; i < count; i++){
+            if(students[i].id == id){
+                cout << "\nStudent found:\n";
+                cout << "ID: " << students[i].id << "\n";
+                cout << "Name: " << students[i].name << "\n";
+                cout << "Age: " << students[i].age << "\n";
+                cout << "Course: " << students[i].course << "\n";
+                return;
+            }
+        }
+        cout << "Student not found.\n";
+    }
+    void deleteStudent(){
+        int id;
+        cout << "Enter student ID to delete: ";
+        cin >> id;
+        for(int i = 0; i < count; i++){
+            if(students[i].id == id){
+                for(int j = i; j < count - 1; j++){
+                    students[j] = students[j + 1];
+                }
+                count--;
+                cout << "Student deleted successfully.\n";
+                return;
+            }
+        }
+        cout << "Student not found.\n";
+    }
+};
+int main(){
+    StudentManagementSystem sms;
+    int choice;
+    do{
+        cout << "\n--- Student Management System ---\n";
+        cout << "1. Add Student\n";
+        cout << "2. Display Students\n";
+        cout << "3. Search Student\n";
+        cout << "4. Delete Student\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+        switch(choice){
+            case 1: sms.addStudent(); break;
+            case 2: sms.displayStudents(); break;
+            case 3: sms.searchStudent(); break;
+            case 4: sms.deleteStudent(); break;
+            case 5: cout << "Exiting program.\n"; break;
+            default: cout << "Invalid choice. Try again.\n";
+        }
+    }while(choice != 5);
+    return 0;
+}
